@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trindade & Lisboa | Advocacia e Consultoria</title>
-    <!-- Fontes Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -27,14 +26,25 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* HEADER */
+        /* ===== CABEÇALHO COM IMAGEM ===== */
         header {
             position: fixed; top: 0; width: 100%; z-index: 1000;
-            background: rgba(17, 19, 16, 0.92); backdrop-filter: blur(8px);
+            background: #111310;
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding: 12px 5%; display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 76px;
         }
-        .logo-area { display: flex; align-items: center; gap: 12px; color: #fff; }
+        .header-brand-img {
+            height: 58px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+        /* Fallback caso a imagem cabecalho.jpg ainda não tenha sido enviada */
+        .header-brand-fallback {
+            display: flex; align-items: center; gap: 12px; color: #fff;
+        }
         .logo-icon {
             width: 38px; height: 38px; border: 1px solid var(--gold);
             display: flex; align-items: center; justify-content: center;
@@ -42,24 +52,25 @@
         }
         .logo-text h1 { font-size: 18px; letter-spacing: 0.5px; color: #fff; }
         .logo-text span { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; }
-        nav ul { display: flex; list-style: none; gap: 24px; align-items: center; }
-        nav a { color: var(--text-light); font-size: 13px; font-weight: 400; }
-        nav a:hover { color: var(--gold-light); }
+
+        nav ul { display: flex; list-style: none; gap: 22px; align-items: center; }
+        nav a { color: var(--text-light); font-size: 13px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+        nav a:hover, nav a.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
         .btn-outline { border: 1px solid var(--gold); padding: 8px 18px; color: var(--gold-light) !important; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
         .btn-outline:hover { background: var(--gold); color: #111 !important; }
 
-        /* HERO COM IMAGEM DE BALANÇA DE BRONZE (usa balanca.jpg se existir, senão usa imagem reserva) */
+        /* ===== PÁGINAS (VIEWS) ===== */
+        .page-view { display: none; padding-top: 76px; min-height: 100vh; }
+        .page-view.active { display: block; }
+
+        /* ===== HERO ===== */
         .hero {
-            min-height: 100vh;
+            min-height: calc(100vh - 76px);
             background: linear-gradient(90deg, #111310 42%, rgba(17,19,16,0.85) 65%, rgba(17,19,16,0.35) 100%), 
+                        url('balanca.jpg'),
                         url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
-            display: flex; align-items: center; padding: 100px 8% 60px; color: #fff;
-        }
-        /* Se você subir o arquivo balanca.jpg no repositório, esta regra abaixo substitui a imagem automaticamente */
-        .hero {
-            background-image: linear-gradient(90deg, #111310 42%, rgba(17,19,16,0.85) 65%, rgba(17,19,16,0.35) 100%), 
-                              url('balanca.jpg'),
-                              url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop');
+            display: flex; align-items: center; padding: 60px 8%;
+            color: #fff;
         }
         .hero-content { max-width: 580px; }
         .hero h2 { font-size: 64px; margin-bottom: 20px; color: #fff; }
@@ -68,20 +79,21 @@
         .hero-buttons { display: flex; gap: 20px; align-items: center; margin-bottom: 80px; }
         .btn-gold { background: var(--gold-light); color: #111; padding: 14px 26px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
         .btn-gold:hover { background: #fff; }
-        .link-sub { color: #fff; font-size: 14px; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
-        .scroll-down { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #aaa; }
+        .link-sub { color: #fff; font-size: 14px; border-bottom: 1px solid var(--gold); padding-bottom: 4px; cursor: pointer; }
+        .scroll-down { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #aaa; cursor: pointer; }
         .scroll-down span { width: 26px; height: 26px; border: 1px solid #666; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
 
-        /* BARRA DE LINKS RÁPIDOS */
+        /* ===== BARRA DE LINKS RÁPIDOS (dentro da Home) ===== */
         .quick-bar {
             background: var(--bg-light); padding: 18px 5%; display: flex; justify-content: center;
-            gap: 50px; border-bottom: 1px solid var(--border-color);
+            gap: 40px; border-bottom: 1px solid var(--border-color);
             font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--text-muted);
+            flex-wrap: wrap;
         }
         .quick-bar a:hover { color: var(--gold); }
 
-        /* SEÇÕES GERAIS */
-        section { padding: 90px 8%; }
+        /* ===== SEÇÕES INTERNAS ===== */
+        .section-pad { padding: 80px 8%; }
         .container { max-width: 1140px; margin: 0 auto; }
         .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; }
         .tag::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
@@ -103,7 +115,7 @@
         .highlight-box { border-left: 2px solid var(--gold); padding-left: 20px; margin: 25px 0 30px; }
         .highlight-box h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; margin-bottom: 6px; }
 
-        /* EQUIPE (Apenas Dr. Júlio Centralizado) */
+        /* EQUIPE */
         .team-section { background: #efebe1; }
         .team-grid { display: flex; justify-content: center; margin-top: 40px; }
         .team-card {
@@ -182,10 +194,13 @@
 
         /* RESPONSIVO */
         @media (max-width: 900px) {
+            header { height: 64px; }
             nav ul { display: none; }
+            .header-brand-img { height: 44px; }
+            .page-view { padding-top: 64px; }
             .office-grid, .cards-grid-3, .steps-grid, .guides-grid, .contact-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; }
             .hero h2 { font-size: 44px; }
-            .quick-bar { flex-wrap: wrap; gap: 15px; }
+            .quick-bar { gap: 15px; }
             .footer-cta { flex-direction: column; align-items: flex-start; gap: 20px; }
             .team-card { flex-direction: column; }
             .team-photo, .team-info { width: 100%; }
@@ -195,320 +210,337 @@
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- ===== CABEÇALHO ===== -->
     <header>
-        <a href="#inicio" class="logo-area">
-            <div class="logo-icon">T&L</div>
-            <div class="logo-text">
-                <h1>Trindade & Lisboa</h1>
-                <span>Advocacia e Consultoria</span>
+        <a href="#inicio" onclick="showPage('inicio')" class="logo-area" style="display:flex;align-items:center;">
+            <!-- IMAGEM DO CABEÇALHO (salve a imagem enviada como cabecalho.jpg na mesma pasta) -->
+            <img src="cabecalho.jpg" alt="Trindade & Lisboa Advogados" class="header-brand-img"
+                 onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='flex';">
+            <div id="headerFallback" class="header-brand-fallback" style="display:none;">
+                <div class="logo-icon">T&L</div>
+                <div class="logo-text">
+                    <h1>Trindade & Lisboa</h1>
+                    <span>Advocacia e Consultoria</span>
+                </div>
             </div>
         </a>
         <nav>
             <ul>
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#escritorio">O escritório</a></li>
-                <li><a href="#equipe">Equipe</a></li>
-                <li><a href="#atuacao">Atuação</a></li>
-                <li><a href="#atendimento">Atendimento</a></li>
-                <li><a href="#conteudos">Conteúdos</a></li>
-                <li><a href="#contato" class="btn-outline">Contato ↗</a></li>
+                <li><a href="#inicio" onclick="showPage('inicio')" data-nav="inicio" class="active">Início</a></li>
+                <li><a href="#escritorio" onclick="showPage('escritorio')" data-nav="escritorio">O escritório</a></li>
+                <li><a href="#equipe" onclick="showPage('equipe')" data-nav="equipe">Equipe</a></li>
+                <li><a href="#atuacao" onclick="showPage('atuacao')" data-nav="atuacao">Atuação</a></li>
+                <li><a href="#atendimento" onclick="showPage('atendimento')" data-nav="atendimento">Atendimento</a></li>
+                <li><a href="#conteudos" onclick="showPage('conteudos')" data-nav="conteudos">Conteúdos</a></li>
+                <li><a href="#contato" onclick="showPage('contato')" class="btn-outline">Contato ↗</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- HERO -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <h2>Direito com <em>clareza.</em></h2>
-            <p>Conheça a equipe do escritório e veja como funciona o primeiro atendimento.</p>
-            <div class="hero-buttons">
-                <a href="#contato" class="btn-gold">Contato pelo WhatsApp ↗</a>
-                <a href="#atuacao" class="link-sub">Áreas de atuação →</a>
+    <!-- ===== PÁGINA: INÍCIO ===== -->
+    <div id="page-inicio" class="page-view active">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Direito com <em>clareza.</em></h2>
+                <p>Conheça a equipe do escritório e veja como funciona o primeiro atendimento.</p>
+                <div class="hero-buttons">
+                    <!-- WHATSAPP ATUALIZADO -->
+                    <a href="https://wa.me/5531988272130?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio%20Trindade%20%26%20Lisboa." target="_blank" class="btn-gold">Contato pelo WhatsApp ↗</a>
+                    <a onclick="showPage('atuacao')" class="link-sub">Áreas de atuação →</a>
+                </div>
+                <a onclick="showPage('escritorio')" class="scroll-down">
+                    <span>↓</span> CONHEÇA O ESCRITÓRIO
+                </a>
             </div>
-            <a href="#escritorio" class="scroll-down">
-                <span>↓</span> CONHEÇA O ESCRITÓRIO
-            </a>
-        </div>
-    </section>
+        </section>
 
-    <!-- BARRA RÁPIDA -->
-    <div class="quick-bar">
-        <a href="#escritorio">O ESCRITÓRIO</a>
-        <a href="#equipe">EQUIPE</a>
-        <a href="#atuacao">ÁREAS DE ATUAÇÃO</a>
-        <a href="#atendimento">ATENDIMENTO</a>
-        <a href="#conteudos">DOCUMENTOS</a>
-        <a href="#conteudos">GUIAS</a>
-        <a href="#faq">DÚVIDAS</a>
+        <div class="quick-bar">
+            <a onclick="showPage('escritorio')" style="cursor:pointer;">O ESCRITÓRIO</a>
+            <a onclick="showPage('equipe')" style="cursor:pointer;">EQUIPE</a>
+            <a onclick="showPage('atuacao')" style="cursor:pointer;">ÁREAS DE ATUAÇÃO</a>
+            <a onclick="showPage('atendimento')" style="cursor:pointer;">ATENDIMENTO</a>
+            <a onclick="showPage('conteudos')" style="cursor:pointer;">DOCUMENTOS</a>
+            <a onclick="showPage('conteudos')" style="cursor:pointer;">GUIAS</a>
+            <a onclick="showPage('faq')" style="cursor:pointer;">DÚVIDAS</a>
+        </div>
     </div>
 
-    <!-- O ESCRITÓRIO -->
-    <section id="escritorio">
-        <div class="container office-grid">
-            <div class="office-img">
-                <div class="office-img-placeholder">
-                    <h3>T&L</h3>
-                    <p>Trindade & Lisboa<br>Advocacia e Consultoria</p>
-                </div>
-            </div>
-            <div class="office-text">
-                <span class="tag">O ESCRITÓRIO</span>
-                <h2>Cada decisão começa pela escuta.</h2>
-                <p>O escritório é apresentado nesta prévia por Júlio César Trindade. A primeira conversa é o momento para explicar o assunto e esclarecer quais informações serão necessárias para o atendimento.</p>
-                <div class="highlight-box">
-                    <h4>Como a equipe trabalha</h4>
-                    <p>A equipe identifica os pontos que pedem análise, explica as etapas em linguagem direta e combina com você os canais de acompanhamento.</p>
-                </div>
-                <a href="#atendimento" class="link-sub" style="color: var(--text-dark);">Entenda o atendimento ↓</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- EQUIPE (Apenas Dr. Júlio) -->
-    <section id="equipe" class="team-section">
-        <div class="container">
-            <span class="tag">EQUIPE</span>
-            <h2 class="section-title">Equipe do escritório</h2>
-            <p class="section-desc">As áreas de atuação e inscrições na OAB serão acrescentadas após confirmação.</p>
-
-            <div class="team-grid">
-                <div class="team-card">
-                    <div class="team-photo">
-                        <img src="foto-julio.jpg" alt="Dr. Júlio César Trindade" onerror="this.src='https://via.placeholder.com/400x500?text=Foto+Dr.+J%C3%BAlio'">
+    <!-- ===== PÁGINA: O ESCRITÓRIO ===== -->
+    <div id="page-escritorio" class="page-view">
+        <div class="section-pad">
+            <div class="container office-grid">
+                <div class="office-img">
+                    <div class="office-img-placeholder">
+                        <h3>T&L</h3>
+                        <p>Trindade & Lisboa<br>Advocacia e Consultoria</p>
                     </div>
-                    <div class="team-info">
-                        <span class="team-role">ADVOGADO</span>
-                        <h3>Júlio César Trindade</h3>
-                        <div class="team-meta">ÁREA DE ATUAÇÃO / ESPECIALIDADE</div>
-                        <div class="team-meta-val">A confirmar</div>
-                        <div class="team-meta">OAB / UF</div>
-                        <div class="team-meta-val"><strong>OAB/MG 162538</strong></div>
+                </div>
+                <div class="office-text">
+                    <span class="tag">O ESCRITÓRIO</span>
+                    <h2>Cada decisão começa pela escuta.</h2>
+                    <p>O escritório é apresentado nesta prévia por Júlio César Trindade. A primeira conversa é o momento para explicar o assunto e esclarecer quais informações serão necessárias para o atendimento.</p>
+                    <div class="highlight-box">
+                        <h4>Como a equipe trabalha</h4>
+                        <p>A equipe identifica os pontos que pedem análise, explica as etapas em linguagem direta e combina com você os canais de acompanhamento.</p>
                     </div>
+                    <a onclick="showPage('atendimento')" class="link-sub" style="color: var(--text-dark); cursor:pointer;">Entenda o atendimento ↓</a>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- ÁREAS DE ATUAÇÃO -->
-    <section id="atuacao">
-        <div class="container">
-            <span class="tag">ÁREAS DE ATUAÇÃO</span>
-            <h2 class="section-title">Áreas de atuação</h2>
-            <p class="section-desc">Os temas abaixo são exemplos para esta prévia. A lista de áreas será definida pelo escritório.</p>
+    <!-- ===== PÁGINA: EQUIPE ===== -->
+    <div id="page-equipe" class="page-view">
+        <div class="section-pad team-section">
+            <div class="container">
+                <span class="tag">EQUIPE</span>
+                <h2 class="section-title">Equipe do escritório</h2>
+                <p class="section-desc">As áreas de atuação e inscrições na OAB serão acrescentadas após confirmação.</p>
 
-            <div class="cards-grid-3">
-                <div class="area-card">
-                    <span class="card-cat">DIREITO CIVIL</span>
-                    <h3>Contratos e obrigações</h3>
-                    <p>Elaboração e revisão de contratos, análise de cláusulas e orientação sobre conflitos ligados a acordos e compromissos.</p>
-                </div>
-                <div class="area-card">
-                    <span class="card-cat">DIREITO CIVIL</span>
-                    <h3>Responsabilidade civil</h3>
-                    <p>Análise de fatos, registros e documentos em controvérsias sobre danos e reparação.</p>
-                </div>
-                <div class="area-card">
-                    <span class="card-cat">FAMÍLIA</span>
-                    <h3>Divórcio, guarda e convivência</h3>
-                    <p>Orientação em questões de separação, organização da rotina familiar, convivência e alimentos.</p>
-                </div>
-                <div class="area-card">
-                    <span class="card-cat">SUCESSÕES</span>
-                    <h3>Inventário e planejamento</h3>
-                    <p>Orientação para organizar informações patrimoniais, avaliar alternativas de planejamento e preparar a documentação para inventário.</p>
-                </div>
-                <div class="area-card">
-                    <span class="card-cat">DIREITO EMPRESARIAL</span>
-                    <h3>Relações entre sócios</h3>
-                    <p>Apoio à organização de acordos societários e à análise de questões que afetam a relação entre sócios.</p>
-                </div>
-                <div class="area-card">
-                    <span class="card-cat">DIREITO EMPRESARIAL</span>
-                    <h3>Contratos comerciais</h3>
-                    <p>Revisão e elaboração de acordos comerciais, com atenção às responsabilidades, aos prazos e à rotina da empresa.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ATENDIMENTO -->
-    <section id="atendimento" class="steps-section">
-        <div class="container">
-            <span class="tag">ETAPAS DE ATENDIMENTO</span>
-            <h2 class="section-title">Da primeira conversa ao acompanhamento</h2>
-
-            <div class="steps-grid">
-                <div class="step-card">
-                    <span class="step-num">01</span>
-                    <h3>Primeiro contato</h3>
-                    <p>Informe o assunto de forma geral e sinalize se houver uma data já marcada ou prazo informado.</p>
-                </div>
-                <div class="step-card">
-                    <span class="step-num">02</span>
-                    <h3>Consulta</h3>
-                    <p>O escritório combina a modalidade e explica quais informações ajudarão a entender a situação.</p>
-                </div>
-                <div class="step-card">
-                    <span class="step-num">03</span>
-                    <h3>Orientação</h3>
-                    <p>A equipe apresenta as alternativas que podem ser analisadas e explica o que cada uma exige.</p>
-                </div>
-                <div class="step-card">
-                    <span class="step-num">04</span>
-                    <h3>Acompanhamento</h3>
-                    <p>Se houver contratação, os próximos passos e os canais de comunicação são combinados com você.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTEÚDOS -->
-    <section id="conteudos">
-        <div class="container">
-            <span class="tag">CONTEÚDOS</span>
-            <h2 class="section-title">Guias para organizar suas informações</h2>
-            <p class="section-desc">Os guias abaixo são exemplos de conteúdo para esta prévia. Abra um tema para ver como as orientações serão apresentadas.</p>
-
-            <div class="guides-grid">
-                <div class="guide-card" onclick="toggleGuide(this)">
-                    <div class="plus">+</div>
-                    <span class="card-cat">DIREITO CIVIL</span>
-                    <h3>O que levantar antes de revisar um contrato</h3>
-                    <div class="guide-content">
-                        Separe a versão assinada, os anexos e os aditivos que você tiver. Destaque os trechos que geram dúvida, anote os prazos citados e registre as comunicações que ajudam a entender o contexto.
-                    </div>
-                </div>
-                <div class="guide-card" onclick="toggleGuide(this)">
-                    <div class="plus">+</div>
-                    <span class="card-cat">FAMÍLIA</span>
-                    <h3>Como preparar uma conversa sobre rotina familiar</h3>
-                    <div class="guide-content">
-                        Anote os horários e compromissos que já fazem parte da rotina e os pontos que precisam ser definidos. Pense nas perguntas que deseja levar para a consulta e preserve os dados das pessoas envolvidas até receber orientação.
-                    </div>
-                </div>
-                <div class="guide-card" onclick="toggleGuide(this)">
-                    <div class="plus">+</div>
-                    <span class="card-cat">SUCESSÕES</span>
-                    <h3>Por onde começar a organizar informações patrimoniais</h3>
-                    <div class="guide-content">
-                        Faça uma lista inicial do que já conhece e de onde encontrar os registros. Marque quais informações estão confirmadas e quais ainda precisam ser verificadas. Apresente a lista na consulta para saber quais documentos serão necessários.
-                    </div>
-                </div>
-                <div class="guide-card" onclick="toggleGuide(this)">
-                    <div class="plus">+</div>
-                    <span class="card-cat">DIREITO EMPRESARIAL</span>
-                    <h3>O que registrar antes de conversar sobre um acordo entre sócios</h3>
-                    <div class="guide-content">
-                        Reúna os documentos societários disponíveis e anote as decisões que precisam ser discutidas. Indique quais pontos já foram combinados e se há atas, e-mails ou cópias de acordos anteriores.
-                    </div>
-                </div>
-                <div class="guide-card" onclick="toggleGuide(this)">
-                    <div class="plus">+</div>
-                    <span class="card-cat">DOCUMENTAÇÃO</span>
-                    <h3>Como montar uma linha do tempo clara</h3>
-                    <div class="guide-content">
-                        Organize os fatos do mais antigo ao mais recente, com uma descrição curta de cada um. Guarde os registros originais e indique quando a data anotada foi aproximada.
-                    </div>
-                </div>
-                <div class="guide-card" onclick="toggleGuide(this)">
-                    <div class="plus">+</div>
-                    <span class="card-cat">PRIMEIRA CONSULTA</span>
-                    <h3>Quais perguntas levar para a primeira conversa</h3>
-                    <div class="guide-content">
-                        Comece pelo que você quer esclarecer. Anote o que já tentou resolver e o que considera prioridade. Durante a conversa, confirme quais informações faltam e como acompanhar os próximos passos.
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <img src="foto-julio.jpg" alt="Dr. Júlio César Trindade" onerror="this.src='https://via.placeholder.com/400x500?text=Foto+Dr.+J%C3%BAlio'">
+                        </div>
+                        <div class="team-info">
+                            <span class="team-role">ADVOGADO</span>
+                            <h3>Júlio César Trindade</h3>
+                            <div class="team-meta">ÁREA DE ATUAÇÃO / ESPECIALIDADE</div>
+                            <div class="team-meta-val">A confirmar</div>
+                            <div class="team-meta">OAB / UF</div>
+                            <div class="team-meta-val"><strong>OAB/MG 162538</strong></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- CONTATO -->
-    <section id="contato">
-        <div class="container">
-            <span class="tag">CONTATO E LOCALIZAÇÃO</span>
-            <h2 class="section-title">Fale com o <em style="font-style:italic; color:var(--gold);">escritório</em></h2>
-            <p class="section-desc">Consulte o endereço, o horário de atendimento e o canal oficial do escritório.</p>
+    <!-- ===== PÁGINA: ATUAÇÃO ===== -->
+    <div id="page-atuacao" class="page-view">
+        <div class="section-pad">
+            <div class="container">
+                <span class="tag">ÁREAS DE ATUAÇÃO</span>
+                <h2 class="section-title">Áreas de atuação</h2>
+                <p class="section-desc">Os temas abaixo são exemplos para esta prévia. A lista de áreas será definida pelo escritório.</p>
 
-            <div class="contact-grid">
-                <div class="contact-box">
-                    <h3>Dados de atendimento</h3>
-                    <div class="contact-item">
-                        <strong>ENDEREÇO</strong>
-                        <span>Endereço e CEP a confirmar.</span>
+                <div class="cards-grid-3">
+                    <div class="area-card">
+                        <span class="card-cat">DIREITO CIVIL</span>
+                        <h3>Contratos e obrigações</h3>
+                        <p>Elaboração e revisão de contratos, análise de cláusulas e orientação sobre conflitos ligados a acordos e compromissos.</p>
                     </div>
-                    <div class="contact-item">
-                        <strong>WHATSAPP</strong>
-                        <span>Número oficial a confirmar.</span>
+                    <div class="area-card">
+                        <span class="card-cat">DIREITO CIVIL</span>
+                        <h3>Responsabilidade civil</h3>
+                        <p>Análise de fatos, registros e documentos em controvérsias sobre danos e reparação.</p>
                     </div>
-                    <div class="contact-item">
-                        <strong>HORÁRIO</strong>
-                        <span>Horário de atendimento a confirmar.</span>
+                    <div class="area-card">
+                        <span class="card-cat">FAMÍLIA</span>
+                        <h3>Divórcio, guarda e convivência</h3>
+                        <p>Orientação em questões de separação, organização da rotina familiar, convivência e alimentos.</p>
                     </div>
-                    <div class="contact-btns">
-                        <a href="#" class="btn-small">Abrir no Google Maps ↗</a>
-                        <a href="#" class="btn-small-outline">Contato pelo WhatsApp ↗</a>
+                    <div class="area-card">
+                        <span class="card-cat">SUCESSÕES</span>
+                        <h3>Inventário e planejamento</h3>
+                        <p>Orientação para organizar informações patrimoniais, avaliar alternativas de planejamento e preparar a documentação para inventário.</p>
                     </div>
-                    <p style="font-size:12px; color:var(--text-muted);">O botão de WhatsApp será ativado quando o número oficial for confirmado.</p>
-                </div>
-
-                <div class="map-placeholder">
-                    <div class="map-pin-card">
-                        <strong>Mapa de localização</strong>
-                        <p style="font-size:12px; color:var(--text-muted);">Prévia ilustrativa. Endereço a confirmar.</p>
+                    <div class="area-card">
+                        <span class="card-cat">DIREITO EMPRESARIAL</span>
+                        <h3>Relações entre sócios</h3>
+                        <p>Apoio à organização de acordos societários e à análise de questões que afetam a relação entre sócios.</p>
+                    </div>
+                    <div class="area-card">
+                        <span class="card-cat">DIREITO EMPRESARIAL</span>
+                        <h3>Contratos comerciais</h3>
+                        <p>Revisão e elaboração de acordos comerciais, com atenção às responsabilidades, aos prazos e à rotina da empresa.</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- FAQ -->
-    <section id="faq" class="faq-section">
-        <div class="container faq-grid">
-            <div>
-                <span class="tag">PERGUNTAS FREQUENTES</span>
-                <h2 class="section-title">Dúvidas sobre o atendimento</h2>
-            </div>
-            <div>
-                <div class="faq-item">
-                    <div class="faq-question">Como funciona a primeira consulta? <span>×</span></div>
-                    <div class="faq-answer">O escritório confirma o assunto, informa as modalidades disponíveis e explica as condições para o agendamento.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Preciso juntar todos os documentos antes de falar? <span>×</span></div>
-                    <div class="faq-answer">Você pode começar com um resumo do assunto. A equipe informa quais registros ajudam na análise e orienta o envio pelo canal indicado.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Posso perguntar sobre atendimento on-line? <span>×</span></div>
-                    <div class="faq-answer">Sim. Informe a modalidade de sua preferência para que a equipe veja a disponibilidade para o seu atendimento.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Quando são informadas as condições do serviço? <span>×</span></div>
-                    <div class="faq-answer">O escritório explica as condições da consulta antes de agendar. Se houver proposta para trabalho posterior, o escopo e as condições são apresentados antes da contratação.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Como devo compartilhar informações confidenciais? <span>+</span></div>
-                    <div class="faq-answer">As informações devem ser compartilhadas apenas pelos canais oficiais indicados pelo escritório, preservando a confidencialidade do caso.</div>
+    <!-- ===== PÁGINA: ATENDIMENTO ===== -->
+    <div id="page-atendimento" class="page-view">
+        <div class="section-pad steps-section">
+            <div class="container">
+                <span class="tag">ETAPAS DE ATENDIMENTO</span>
+                <h2 class="section-title">Da primeira conversa ao acompanhamento</h2>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-num">01</span>
+                        <h3>Primeiro contato</h3>
+                        <p>Informe o assunto de forma geral e sinalize se houver uma data já marcada ou prazo informado.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">02</span>
+                        <h3>Consulta</h3>
+                        <p>O escritório combina a modalidade e explica quais informações ajudarão a entender a situação.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">03</span>
+                        <h3>Orientação</h3>
+                        <p>A equipe apresenta as alternativas que podem ser analisadas e explica o que cada uma exige.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">04</span>
+                        <h3>Acompanhamento</h3>
+                        <p>Se houver contratação, os próximos passos e os canais de comunicação são combinados com você.</p>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- CTA ESCURO -->
+    <!-- ===== PÁGINA: CONTEÚDOS ===== -->
+    <div id="page-conteudos" class="page-view">
+        <div class="section-pad">
+            <div class="container">
+                <span class="tag">CONTEÚDOS</span>
+                <h2 class="section-title">Guias para organizar suas informações</h2>
+                <p class="section-desc">Os guias abaixo são exemplos de conteúdo para esta prévia. Abra um tema para ver como as orientações serão apresentadas.</p>
+
+                <div class="guides-grid">
+                    <div class="guide-card" onclick="toggleGuide(this)">
+                        <div class="plus">+</div>
+                        <span class="card-cat">DIREITO CIVIL</span>
+                        <h3>O que levantar antes de revisar um contrato</h3>
+                        <div class="guide-content">
+                            Separe a versão assinada, os anexos e os aditivos que você tiver. Destaque os trechos que geram dúvida, anote os prazos citados e registre as comunicações que ajudam a entender o contexto.
+                        </div>
+                    </div>
+                    <div class="guide-card" onclick="toggleGuide(this)">
+                        <div class="plus">+</div>
+                        <span class="card-cat">FAMÍLIA</span>
+                        <h3>Como preparar uma conversa sobre rotina familiar</h3>
+                        <div class="guide-content">
+                            Anote os horários e compromissos que já fazem parte da rotina e os pontos que precisam ser definidos. Pense nas perguntas que deseja levar para a consulta e preserve os dados das pessoas envolvidas até receber orientação.
+                        </div>
+                    </div>
+                    <div class="guide-card" onclick="toggleGuide(this)">
+                        <div class="plus">+</div>
+                        <span class="card-cat">SUCESSÕES</span>
+                        <h3>Por onde começar a organizar informações patrimoniais</h3>
+                        <div class="guide-content">
+                            Faça uma lista inicial do que já conhece e de onde encontrar os registros. Marque quais informações estão confirmadas e quais ainda precisam ser verificadas. Apresente a lista na consulta para saber quais documentos serão necessários.
+                        </div>
+                    </div>
+                    <div class="guide-card" onclick="toggleGuide(this)">
+                        <div class="plus">+</div>
+                        <span class="card-cat">DIREITO EMPRESARIAL</span>
+                        <h3>O que registrar antes de conversar sobre um acordo entre sócios</h3>
+                        <div class="guide-content">
+                            Reúna os documentos societários disponíveis e anote as decisões que precisam ser discutidas. Indique quais pontos já foram combinados e se há atas, e-mails ou cópias de acordos anteriores.
+                        </div>
+                    </div>
+                    <div class="guide-card" onclick="toggleGuide(this)">
+                        <div class="plus">+</div>
+                        <span class="card-cat">DOCUMENTAÇÃO</span>
+                        <h3>Como montar uma linha do tempo clara</h3>
+                        <div class="guide-content">
+                            Organize os fatos do mais antigo ao mais recente, com uma descrição curta de cada um. Guarde os registros originais e indique quando a data anotada foi aproximada.
+                        </div>
+                    </div>
+                    <div class="guide-card" onclick="toggleGuide(this)">
+                        <div class="plus">+</div>
+                        <span class="card-cat">PRIMEIRA CONSULTA</span>
+                        <h3>Quais perguntas levar para a primeira conversa</h3>
+                        <div class="guide-content">
+                            Comece pelo que você quer esclarecer. Anote o que já tentou resolver e o que considera prioridade. Durante a conversa, confirme quais informações faltam e como acompanhar os próximos passos.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PÁGINA: CONTATO ===== -->
+    <div id="page-contato" class="page-view">
+        <div class="section-pad">
+            <div class="container">
+                <span class="tag">CONTATO E LOCALIZAÇÃO</span>
+                <h2 class="section-title">Fale com o <em style="font-style:italic; color:var(--gold);">escritório</em></h2>
+                <p class="section-desc">Consulte o endereço, o horário de atendimento e o canal oficial do escritório.</p>
+
+                <div class="contact-grid">
+                    <div class="contact-box">
+                        <h3>Dados de atendimento</h3>
+                        <div class="contact-item">
+                            <strong>ENDEREÇO</strong>
+                            <span>Endereço e CEP a confirmar.</span>
+                        </div>
+                        <div class="contact-item">
+                            <strong>WHATSAPP</strong>
+                            <span>(55) 31 98827-2130</span>
+                        </div>
+                        <div class="contact-item">
+                            <strong>HORÁRIO</strong>
+                            <span>Horário de atendimento a confirmar.</span>
+                        </div>
+                        <div class="contact-btns">
+                            <a href="#" class="btn-small">Abrir no Google Maps ↗</a>
+                            <a href="https://wa.me/5531988272130?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio%20Trindade%20%26%20Lisboa." target="_blank" class="btn-small-outline">Contato pelo WhatsApp ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="map-placeholder">
+                        <div class="map-pin-card">
+                            <strong>Mapa de localização</strong>
+                            <p style="font-size:12px; color:var(--text-muted);">Prévia ilustrativa. Endereço a confirmar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="section-pad faq-section">
+            <div class="container faq-grid">
+                <div>
+                    <span class="tag">PERGUNTAS FREQUENTES</span>
+                    <h2 class="section-title">Dúvidas sobre o atendimento</h2>
+                </div>
+                <div>
+                    <div class="faq-item">
+                        <div class="faq-question">Como funciona a primeira consulta? <span>×</span></div>
+                        <div class="faq-answer">O escritório confirma o assunto, informa as modalidades disponíveis e explica as condições para o agendamento.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Preciso juntar todos os documentos antes de falar? <span>×</span></div>
+                        <div class="faq-answer">Você pode começar com um resumo do assunto. A equipe informa quais registros ajudam na análise e orienta o envio pelo canal indicado.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Posso perguntar sobre atendimento on-line? <span>×</span></div>
+                        <div class="faq-answer">Sim. Informe a modalidade de sua preferência para que a equipe veja a disponibilidade para o seu atendimento.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Quando são informadas as condições do serviço? <span>×</span></div>
+                        <div class="faq-answer">O escritório explica as condições da consulta antes de agendar. Se houver proposta para trabalho posterior, o escopo e as condições são apresentados antes da contratação.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Como devo compartilhar informações confidenciais? <span>+</span></div>
+                        <div class="faq-answer">As informações devem ser compartilhadas apenas pelos canais oficiais indicados pelo escritório, preservando a confidencialidade do caso.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CTA ESCURO + RODAPÉ (aparece em todas as páginas) ===== -->
     <div class="footer-cta">
         <div>
             <h2>Atendimento do escritório</h2>
             <p>Informe o assunto e consulte os horários de atendimento.</p>
         </div>
-        <a href="#contato" class="btn-gold">Fale pelo WhatsApp ↗</a>
+        <a href="https://wa.me/5531988272130?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio%20Trindade%20%26%20Lisboa." target="_blank" class="btn-gold">Fale pelo WhatsApp ↗</a>
     </div>
 
-    <!-- RODAPÉ -->
     <footer>
         <div class="container footer-grid">
             <div class="footer-col">
                 <div class="logo-icon" style="margin-bottom:15px;">T&L</div>
-                <p style="color:#777; margin-bottom:15px;">Responsável e registro na OAB a confirmar.<br><strong>Dr. Júlio César Trindade - OAB/MG 162538</strong></p>
+                <p style="color:#777; margin-bottom:15px;">Responsável: <strong>Dr. Júlio César Trindade - OAB/MG 162538</strong></p>
                 <p style="color:#666; font-size:12px;">As informações do site têm caráter informativo. A orientação jurídica depende da análise de cada caso.</p>
             </div>
             <div class="footer-col">
@@ -516,8 +548,7 @@
                 <ul>
                     <li>Endereço a confirmar</li>
                     <li>Horário a confirmar</li>
-                    <li>E-mail a confirmar</li>
-                    <li>WhatsApp a confirmar</li>
+                    <li>WhatsApp: (55) 31 98827-2130</li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -531,7 +562,7 @@
             </div>
         </div>
         <div class="copyright">
-            © 2026 Trindade & Lisboa Advocacia e Consultoria - Prévia para aprovação
+            © 2026 Trindade & Lisboa Advocacia e Consultoria - Todos os direitos reservados
         </div>
     </footer>
 
@@ -543,26 +574,52 @@
             <h2 style="font-size:32px; margin-bottom:6px;">Links do escritório</h2>
             <p style="font-size:12px; color:var(--text-muted); margin-bottom:25px;">Canais de contato e informações do escritório.</p>
             <div class="modal-links">
-                <a href="#contato" onclick="closeModal()"><span>WhatsApp</span> →</a>
-                <a href="#atuacao" onclick="closeModal()"><span>Áreas de atuação</span> →</a>
-                <a href="#inicio" onclick="closeModal()"><span>Site do escritório</span> →</a>
+                <a href="https://wa.me/5531988272130?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio%20Trindade%20%26%20Lisboa." target="_blank" onclick="closeModal()"><span>WhatsApp</span> →</a>
+                <a onclick="closeModal(); showPage('atuacao')" style="cursor:pointer;"><span>Áreas de atuação</span> →</a>
+                <a onclick="closeModal(); showPage('inicio')" style="cursor:pointer;"><span>Site do escritório</span> →</a>
             </div>
-            <p style="font-size:12px; color:var(--text-muted); margin-top:20px;">Na prévia, o botão abre a seção de contato. O número profissional é configurado para a publicação.</p>
         </div>
     </div>
 
     <script>
+        // ===== NAVEGAÇÃO ENTRE PÁGINAS =====
+        function showPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+
+            // Atualiza classe ativa no menu
+            document.querySelectorAll('nav a[data-nav]').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('data-nav') === pageId);
+            });
+
+            // Atualiza URL (opcional, mantém histórico)
+            history.replaceState(null, '', '#' + pageId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Carrega página conforme hash da URL ao abrir
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '') || 'inicio';
+            if (document.getElementById('page-' + hash)) {
+                showPage(hash);
+            }
+        });
+
+        // Expansão dos guias
         function toggleGuide(el) {
             el.classList.toggle('active');
             const icon = el.querySelector('.plus');
             icon.textContent = el.classList.contains('active') ? '−' : '+';
         }
+
+        // Modal
         function openModal() { document.getElementById('linksModal').style.display = 'flex'; }
         function closeModal() { document.getElementById('linksModal').style.display = 'none'; }
         window.onclick = function(event) {
             const modal = document.getElementById('linksModal');
             if (event.target === modal) closeModal();
-        }
+        };
     </script>
 </body>
 </html>
