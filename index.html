@@ -26,49 +26,58 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO COM IMAGEM ===== */
+        /* ===== CABEÇALHO GRANDE PREENCHENDO O TOPO ===== */
         header {
-            position: fixed; top: 0; width: 100%; z-index: 1000;
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
             background: #111310;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding: 0 5%;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+            height: 100px;
             display: flex; justify-content: space-between; align-items: center;
-            height: 76px;
+            padding: 0 3%;
+        }
+        .header-brand-link {
+            display: flex; align-items: center; height: 100%; flex: 1;
         }
         .header-brand-img {
-            height: 58px;
+            height: 100%;
             width: auto;
+            max-width: 420px;
+            object-fit: cover;
             display: block;
-            object-fit: contain;
+            border-radius: 4px;
         }
-        /* Fallback caso a imagem cabecalho.jpg ainda não tenha sido enviada */
+        /* Fallback elegante caso a imagem não esteja presente */
         .header-brand-fallback {
-            display: flex; align-items: center; gap: 12px; color: #fff;
+            display: flex; align-items: center; gap: 14px; color: #fff;
         }
         .logo-icon {
-            width: 38px; height: 38px; border: 1px solid var(--gold);
+            width: 48px; height: 48px; border: 1px solid var(--gold);
             display: flex; align-items: center; justify-content: center;
-            color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: bold;
+            color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: bold;
         }
-        .logo-text h1 { font-size: 18px; letter-spacing: 0.5px; color: #fff; }
-        .logo-text span { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; }
+        .logo-text h1 { font-size: 22px; letter-spacing: 0.5px; color: #fff; }
+        .logo-text span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; }
 
-        nav ul { display: flex; list-style: none; gap: 22px; align-items: center; }
-        nav a { color: var(--text-light); font-size: 13px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+        nav ul { display: flex; list-style: none; gap: 26px; align-items: center; }
+        nav a { color: var(--text-light); font-size: 14px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
         nav a:hover, nav a.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
-        .btn-outline { border: 1px solid var(--gold); padding: 8px 18px; color: var(--gold-light) !important; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-outline { border: 1px solid var(--gold); padding: 9px 20px; color: var(--gold-light) !important; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
         .btn-outline:hover { background: var(--gold); color: #111 !important; }
 
-        /* ===== PÁGINAS (VIEWS) ===== */
-        .page-view { display: none; padding-top: 76px; min-height: 100vh; }
+        /* ===== PÁGINAS ===== */
+        .page-view { display: none; padding-top: 100px; min-height: 100vh; }
         .page-view.active { display: block; }
 
-        /* ===== HERO ===== */
+        /* ===== HERO UNIFORME ===== */
         .hero {
-            min-height: calc(100vh - 76px);
-            background: linear-gradient(90deg, #111310 42%, rgba(17,19,16,0.85) 65%, rgba(17,19,16,0.35) 100%), 
-                        url('balanca.jpg'),
-                        url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            min-height: calc(100vh - 100px);
+            background-color: #111310;
+            background-image: linear-gradient(90deg, #111310 45%, rgba(17,19,16,0.88) 65%, rgba(17,19,16,0.45) 100%),
+                              url('balanca.jpg'),
+                              url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             display: flex; align-items: center; padding: 60px 8%;
             color: #fff;
         }
@@ -82,15 +91,6 @@
         .link-sub { color: #fff; font-size: 14px; border-bottom: 1px solid var(--gold); padding-bottom: 4px; cursor: pointer; }
         .scroll-down { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #aaa; cursor: pointer; }
         .scroll-down span { width: 26px; height: 26px; border: 1px solid #666; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
-
-        /* ===== BARRA DE LINKS RÁPIDOS (dentro da Home) ===== */
-        .quick-bar {
-            background: var(--bg-light); padding: 18px 5%; display: flex; justify-content: center;
-            gap: 40px; border-bottom: 1px solid var(--border-color);
-            font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--text-muted);
-            flex-wrap: wrap;
-        }
-        .quick-bar a:hover { color: var(--gold); }
 
         /* ===== SEÇÕES INTERNAS ===== */
         .section-pad { padding: 80px 8%; }
@@ -194,13 +194,13 @@
 
         /* RESPONSIVO */
         @media (max-width: 900px) {
-            header { height: 64px; }
+            header { height: 70px; padding: 0 4%; }
+            .header-brand-img { height: 100%; max-width: 220px; }
             nav ul { display: none; }
-            .header-brand-img { height: 44px; }
-            .page-view { padding-top: 64px; }
+            .page-view { padding-top: 70px; }
+            .hero { min-height: calc(100vh - 70px); }
             .office-grid, .cards-grid-3, .steps-grid, .guides-grid, .contact-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; }
             .hero h2 { font-size: 44px; }
-            .quick-bar { gap: 15px; }
             .footer-cta { flex-direction: column; align-items: flex-start; gap: 20px; }
             .team-card { flex-direction: column; }
             .team-photo, .team-info { width: 100%; }
@@ -212,8 +212,8 @@
 
     <!-- ===== CABEÇALHO ===== -->
     <header>
-        <a href="#inicio" onclick="showPage('inicio')" class="logo-area" style="display:flex;align-items:center;">
-            <!-- IMAGEM DO CABEÇALHO (salve a imagem enviada como cabecalho.jpg na mesma pasta) -->
+        <a href="#inicio" onclick="showPage('inicio')" class="header-brand-link">
+            <!-- IMAGEM DO CABEÇALHO: salve a imagem do banner como cabecalho.jpg na mesma pasta -->
             <img src="cabecalho.jpg" alt="Trindade & Lisboa Advogados" class="header-brand-img"
                  onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='flex';">
             <div id="headerFallback" class="header-brand-fallback" style="display:none;">
@@ -244,7 +244,6 @@
                 <h2>Direito com <em>clareza.</em></h2>
                 <p>Conheça a equipe do escritório e veja como funciona o primeiro atendimento.</p>
                 <div class="hero-buttons">
-                    <!-- WHATSAPP ATUALIZADO -->
                     <a href="https://wa.me/5531988272130?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio%20Trindade%20%26%20Lisboa." target="_blank" class="btn-gold">Contato pelo WhatsApp ↗</a>
                     <a onclick="showPage('atuacao')" class="link-sub">Áreas de atuação →</a>
                 </div>
@@ -253,16 +252,6 @@
                 </a>
             </div>
         </section>
-
-        <div class="quick-bar">
-            <a onclick="showPage('escritorio')" style="cursor:pointer;">O ESCRITÓRIO</a>
-            <a onclick="showPage('equipe')" style="cursor:pointer;">EQUIPE</a>
-            <a onclick="showPage('atuacao')" style="cursor:pointer;">ÁREAS DE ATUAÇÃO</a>
-            <a onclick="showPage('atendimento')" style="cursor:pointer;">ATENDIMENTO</a>
-            <a onclick="showPage('conteudos')" style="cursor:pointer;">DOCUMENTOS</a>
-            <a onclick="showPage('conteudos')" style="cursor:pointer;">GUIAS</a>
-            <a onclick="showPage('faq')" style="cursor:pointer;">DÚVIDAS</a>
-        </div>
     </div>
 
     <!-- ===== PÁGINA: O ESCRITÓRIO ===== -->
@@ -494,7 +483,6 @@
             </div>
         </div>
 
-        <!-- FAQ -->
         <div class="section-pad faq-section">
             <div class="container faq-grid">
                 <div>
@@ -527,7 +515,7 @@
         </div>
     </div>
 
-    <!-- ===== CTA ESCURO + RODAPÉ (aparece em todas as páginas) ===== -->
+    <!-- ===== CTA + RODAPÉ ===== -->
     <div class="footer-cta">
         <div>
             <h2>Atendimento do escritório</h2>
@@ -582,38 +570,30 @@
     </div>
 
     <script>
-        // ===== NAVEGAÇÃO ENTRE PÁGINAS =====
         function showPage(pageId) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             const target = document.getElementById('page-' + pageId);
             if (target) target.classList.add('active');
 
-            // Atualiza classe ativa no menu
             document.querySelectorAll('nav a[data-nav]').forEach(a => {
                 a.classList.toggle('active', a.getAttribute('data-nav') === pageId);
             });
 
-            // Atualiza URL (opcional, mantém histórico)
             history.replaceState(null, '', '#' + pageId);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Carrega página conforme hash da URL ao abrir
         window.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.replace('#', '') || 'inicio';
-            if (document.getElementById('page-' + hash)) {
-                showPage(hash);
-            }
+            if (document.getElementById('page-' + hash)) showPage(hash);
         });
 
-        // Expansão dos guias
         function toggleGuide(el) {
             el.classList.toggle('active');
             const icon = el.querySelector('.plus');
             icon.textContent = el.classList.contains('active') ? '−' : '+';
         }
 
-        // Modal
         function openModal() { document.getElementById('linksModal').style.display = 'flex'; }
         function closeModal() { document.getElementById('linksModal').style.display = 'none'; }
         window.onclick = function(event) {
