@@ -26,41 +26,26 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO: IMAGEM COMO BACKGROUND DE TODO O TOPO ===== */
+        /* ===== CABEÇALHO: IMAGEM INTEIRA (SEM CORTES) ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
             height: 110px;
             display: flex; justify-content: space-between; align-items: center;
             padding: 0 28px;
             border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-            /* Imagem de fundo ocupando 100% do cabeçalho + degradê para leitura do menu à direita */
             background-color: #111310;
-            background-image:
-                linear-gradient(90deg, rgba(17,19,16,0.05) 0%, rgba(17,19,16,0.25) 45%, rgba(17,19,16,0.88) 70%, rgba(17,19,16,0.95) 100%),
-                url('cabecalho.jpg');
-            background-size: cover, cover;
-            background-position: left center, left center;
-            background-repeat: no-repeat, no-repeat;
+            /* Imagem completa sem cortes, alinhada à esquerda; o restante fica com fundo escuro */
+            background-image: url('cabecalho.jpg');
+            background-size: contain;
+            background-position: left center;
+            background-repeat: no-repeat;
         }
 
-        /* Área clicável da marca à esquerda (invisível, pois a imagem já está no background) */
         .header-brand-link {
             display: block;
             height: 100%;
             flex: 1 1 auto;
         }
-
-        /* Fallback caso a imagem não exista */
-        .header-brand-fallback {
-            display: flex; align-items: center; gap: 14px; color: #fff; height: 100%;
-        }
-        .logo-icon {
-            width: 48px; height: 48px; border: 1px solid var(--gold);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: bold;
-        }
-        .logo-text h1 { font-size: 22px; letter-spacing: 0.5px; color: #fff; }
-        .logo-text span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; }
 
         nav {
             display: flex; align-items: center;
@@ -79,7 +64,7 @@
         .page-view { display: none; padding-top: 110px; min-height: 100vh; }
         .page-view.active { display: block; }
 
-        /* ===== HERO UNIFORME ===== */
+        /* ===== HERO ===== */
         .hero {
             min-height: calc(100vh - 110px);
             background-color: #111310;
@@ -205,7 +190,7 @@
 
         /* RESPONSIVO */
         @media (max-width: 900px) {
-            header { height: 84px; padding: 0 14px; }
+            header { height: 84px; padding: 0 14px; background-size: contain; }
             nav { padding: 10px 14px; }
             nav ul { display: none; }
             .page-view { padding-top: 84px; }
