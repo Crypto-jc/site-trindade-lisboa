@@ -1,0 +1,20 @@
+{
+  "name": "Trindade & Lisboa Advocacia e Consultoria",
+  "short_name": "T&L Advocacia",
+  "description": "Site de atendimento do escritório Trindade & Lisboa Advocacia e Consultoria.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111310",
+  "theme_color": "#111310",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
