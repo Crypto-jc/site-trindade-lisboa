@@ -26,31 +26,33 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO: IMAGEM PREENCHENDO TODO O TOPO ===== */
+        /* ===== CABEÇALHO: IMAGEM COMO BACKGROUND DE TODO O TOPO ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-            background: #111310;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
             height: 110px;
-            display: flex; justify-content: space-between; align-items: stretch;
-            padding: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 28px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+            /* Imagem de fundo ocupando 100% do cabeçalho + degradê para leitura do menu à direita */
+            background-color: #111310;
+            background-image:
+                linear-gradient(90deg, rgba(17,19,16,0.05) 0%, rgba(17,19,16,0.25) 45%, rgba(17,19,16,0.88) 70%, rgba(17,19,16,0.95) 100%),
+                url('cabecalho.jpg');
+            background-size: cover, cover;
+            background-position: left center, left center;
+            background-repeat: no-repeat, no-repeat;
         }
+
+        /* Área clicável da marca à esquerda (invisível, pois a imagem já está no background) */
         .header-brand-link {
-            display: flex; align-items: stretch; height: 100%;
-            flex: 1 1 auto;
-            min-width: 0;
-            overflow: hidden;
-        }
-        .header-brand-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: left center;
             display: block;
+            height: 100%;
+            flex: 1 1 auto;
         }
+
         /* Fallback caso a imagem não exista */
         .header-brand-fallback {
-            display: flex; align-items: center; gap: 14px; color: #fff; padding-left: 20px;
+            display: flex; align-items: center; gap: 14px; color: #fff; height: 100%;
         }
         .logo-icon {
             width: 48px; height: 48px; border: 1px solid var(--gold);
@@ -62,8 +64,9 @@
 
         nav {
             display: flex; align-items: center;
-            padding: 0 28px;
-            background: #111310;
+            background: rgba(17, 19, 16, 0.55);
+            padding: 12px 22px;
+            border-radius: 4px;
             flex: 0 0 auto;
         }
         nav ul { display: flex; list-style: none; gap: 24px; align-items: center; }
@@ -202,12 +205,11 @@
 
         /* RESPONSIVO */
         @media (max-width: 900px) {
-            header { height: 80px; }
-            .header-brand-img { object-position: left center; }
-            nav { padding: 0 12px; }
+            header { height: 84px; padding: 0 14px; }
+            nav { padding: 10px 14px; }
             nav ul { display: none; }
-            .page-view { padding-top: 80px; }
-            .hero { min-height: calc(100vh - 80px); }
+            .page-view { padding-top: 84px; }
+            .hero { min-height: calc(100vh - 84px); }
             .office-grid, .cards-grid-3, .steps-grid, .guides-grid, .contact-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; }
             .hero h2 { font-size: 44px; }
             .footer-cta { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -221,18 +223,7 @@
 
     <!-- ===== CABEÇALHO ===== -->
     <header>
-        <a href="#inicio" onclick="showPage('inicio')" class="header-brand-link">
-            <!-- IMAGEM DO CABEÇALHO: salve a imagem do banner como cabecalho.jpg na mesma pasta -->
-            <img src="cabecalho.jpg" alt="Trindade & Lisboa Advogados" class="header-brand-img"
-                 onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='flex';">
-            <div id="headerFallback" class="header-brand-fallback" style="display:none;">
-                <div class="logo-icon">T&L</div>
-                <div class="logo-text">
-                    <h1>Trindade & Lisboa</h1>
-                    <span>Advocacia e Consultoria</span>
-                </div>
-            </div>
-        </a>
+        <a href="#inicio" onclick="showPage('inicio')" class="header-brand-link" aria-label="Início"></a>
         <nav>
             <ul>
                 <li><a href="#inicio" onclick="showPage('inicio')" data-nav="inicio" class="active">Início</a></li>
