@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerar ícones PWA - T&L</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#111310; color:#eee; text-align:center; padding:40px; }
+  canvas { background:#111310; border:1px solid #c5a059; margin:20px; border-radius:16px; }
+  button { background:#d4b46a; color:#111; border:none; padding:12px 22px; font-size:15px; font-weight:bold; border-radius:6px; cursor:pointer; margin:8px; }
+  button:hover { background:#fff; }
+</style>
+</head>
+<body>
+<h1>Ícones do Aplicativo — Trindade & Lisboa</h1>
+<p>Clique nos botões para baixar os ícones PNG nos tamanhos exigidos.</p>
+
+<canvas id="c512" width="512" height="512"></canvas><br>
+<button onclick="baixar(512, 'icone-512.png')">Baixar icone-512.png</button>
+<button onclick="baixar(192, 'icone-192.png')">Baixar icone-192.png</button>
+
+<script>
+function desenhar(tamanho, canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = tamanho / 512;
+  ctx.clearRect(0, 0, tamanho, tamanho);
+
+  ctx.fillStyle = '#111310';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, tamanho, tamanho, 96 * s);
+  ctx.fill();
+
+  ctx.strokeStyle = '#c5a059';
+  ctx.lineWidth = 18 * s;
+  ctx.lineCap = 'round';
+
+  ctx.beginPath(); ctx.moveTo(140*s, 150*s); ctx.lineTo(372*s, 150*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(256*s, 150*s); ctx.lineTo(256*s, 360*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(256*s, 360*s); ctx.lineTo(372*s, 360*s); ctx.stroke();
+
+  ctx.beginPath(); ctx.moveTo(140*s, 150*s); ctx.lineTo(110*s, 230*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(140*s, 150*s); ctx.lineTo(170*s, 230*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(90*s, 230*s); ctx.quadraticCurveTo(140*s, 270*s, 190*s, 230*s); ctx.stroke();
+
+  ctx.beginPath(); ctx.moveTo(372*s, 150*s); ctx.lineTo(342*s, 230*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(372*s, 150*s); ctx.lineTo(402*s, 230*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(322*s, 230*s); ctx.quadraticCurveTo(372*s, 270*s, 422*s, 230*s); ctx.stroke();
+
+  ctx.fillStyle = '#c5a059';
+  ctx.font = `bold ${72*s}px Georgia, serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('T&L', 256*s, 450*s);
+}
+
+function baixar(tamanho, nome) {
+  const c = document.createElement('canvas');
+  c.width = tamanho; c.height = tamanho;
+  desenhar(tamanho, c);
+  const link = document.createElement('a');
+  link.download = nome;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+desenhar(512, document.getElementById('c512'));
+</script>
+</body>
+</html>
