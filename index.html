@@ -48,12 +48,18 @@
         .btn-outline { border: 1px solid var(--gold); padding: 8px 18px; color: var(--gold-light) !important; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
         .btn-outline:hover { background: var(--gold); color: #111 !important; }
 
-        /* HERO COM IMAGEM DA BALANÇA */
+        /* HERO COM IMAGEM DE BALANÇA DE BRONZE (usa balanca.jpg se existir, senão usa imagem reserva) */
         .hero {
             min-height: 100vh;
             background: linear-gradient(90deg, #111310 42%, rgba(17,19,16,0.85) 65%, rgba(17,19,16,0.35) 100%), 
-                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+                        url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
             display: flex; align-items: center; padding: 100px 8% 60px; color: #fff;
+        }
+        /* Se você subir o arquivo balanca.jpg no repositório, esta regra abaixo substitui a imagem automaticamente */
+        .hero {
+            background-image: linear-gradient(90deg, #111310 42%, rgba(17,19,16,0.85) 65%, rgba(17,19,16,0.35) 100%), 
+                              url('balanca.jpg'),
+                              url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop');
         }
         .hero-content { max-width: 580px; }
         .hero h2 { font-size: 64px; margin-bottom: 20px; color: #fff; }
@@ -269,7 +275,6 @@
             <div class="team-grid">
                 <div class="team-card">
                     <div class="team-photo">
-                        <!-- COLOCAR SUA FOTO NA MESMA PASTA COM O NOME foto-julio.jpg -->
                         <img src="foto-julio.jpg" alt="Dr. Júlio César Trindade" onerror="this.src='https://via.placeholder.com/400x500?text=Foto+Dr.+J%C3%BAlio'">
                     </div>
                     <div class="team-info">
