@@ -1,9 +1,11 @@
-const CACHE_NAME = 'tl-advocacia-v1';
+const CACHE_NAME = 'tl-advocacia-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icone.svg',
+  './icone-192.png',
+  './icone-512.png',
   './cabecalho.jpg',
   './balanca.jpg',
   './foto-julio.jpg'
@@ -12,11 +14,8 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      // addAll falha se algum arquivo não existir; adicionamos individualmente
       return Promise.all(
-        ASSETS.map((url) =>
-          cache.add(url).catch(() => null)
-        )
+        ASSETS.map((url) => cache.add(url).catch(() => null))
       );
     }).then(() => self.skipWaiting())
   );
@@ -34,7 +33,6 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return cached || fetch(event.request).then((response) => {
-        // cacheia novas requisições (mesma origem)
         if (event.request.method === 'GET' && response.ok) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
