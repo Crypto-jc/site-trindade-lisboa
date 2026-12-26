@@ -6,7 +6,6 @@
     <title>Trindade & Lisboa | Advocacia e Consultoria</title>
     <meta name="description" content="Atendimento do escritório Trindade & Lisboa Advocacia e Consultoria.">
 
-    <!-- PWA -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#111310">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,7 +30,7 @@
             --text-muted: #5a5d56;
             --text-light: #e0ddd5;
             --border-color: #e2dcd0;
-            --header-h: 120px;
+            --header-h: 200px; /* altura do header; ajustada dinamicamente via JS */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,36 +39,39 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO: BANNER LARGURA TOTAL + MENU SOBREPOSTO À DIREITA ===== */
+        /* ===== CABEÇALHO: BANNER INTEIRO NA LARGURA TOTAL + MENU SOBREPOSTO À DIREITA ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-            height: var(--header-h);
             background: #111310;
             border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-            display: flex; justify-content: flex-end; align-items: center;
-            padding: 0 20px;
             overflow: hidden;
         }
 
-        /* Banner ocupa 100% da largura e altura do cabeçalho */
+        /* Banner: img natural, 100% da largura, altura automática (sem cortes) */
         .header-banner {
-            position: absolute; inset: 0;
-            background-image: url('cabecalho.jpg');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-color: #111310;
+            display: block;
+            width: 100%;
+            line-height: 0;
             cursor: pointer;
         }
+        .header-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
 
-        /* Menu sobreposto à direita, com faixa escura translúcida */
+        /* Menu sobreposto à direita, sobre uma faixa escura translúcida */
         .header-nav {
-            position: relative; z-index: 2;
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+            z-index: 2;
             display: flex; align-items: center;
-            background: rgba(17, 19, 16, 0.80);
+            background: rgba(17, 19, 16, 0.82);
             padding: 8px 16px;
             border-radius: 4px;
-            border: 1px solid rgba(197, 160, 89, 0.25);
+            border: 1px solid rgba(197, 160, 89, 0.30);
         }
         .header-nav ul { display: flex; list-style: none; gap: 18px; align-items: center; }
         .header-nav a { color: var(--text-light); font-size: 13px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
@@ -101,17 +103,17 @@
             overflow: hidden;
         }
         .hero-content { max-width: 560px; }
-        .hero h2 { font-size: 54px; margin-bottom: 14px; color: #fff; }
+        .hero h2 { font-size: 52px; margin-bottom: 14px; color: #fff; }
         .hero h2 em { font-style: italic; color: var(--gold-light); font-weight: 400; }
-        .hero p { font-size: 15px; color: #ccc; margin-bottom: 24px; max-width: 440px; font-weight: 300; }
-        .hero-buttons { display: flex; gap: 16px; align-items: center; margin-bottom: 36px; }
+        .hero p { font-size: 15px; color: #ccc; margin-bottom: 22px; max-width: 440px; font-weight: 300; }
+        .hero-buttons { display: flex; gap: 16px; align-items: center; margin-bottom: 32px; }
         .btn-gold { background: var(--gold-light); color: #111; padding: 12px 22px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
         .btn-gold:hover { background: #fff; }
         .link-sub { color: #fff; font-size: 14px; border-bottom: 1px solid var(--gold); padding-bottom: 4px; cursor: pointer; }
         .scroll-down { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #aaa; cursor: pointer; }
         .scroll-down span { width: 26px; height: 26px; border: 1px solid #666; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
 
-        /* ===== SEÇÕES INTERNAS ===== */
+        /* ===== SEÇÕES ===== */
         .section-pad { padding: 60px 8%; }
         .container { max-width: 1140px; margin: 0 auto; }
         .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; }
@@ -207,9 +209,10 @@
         .modal-links a:first-child { background: #111; color: #fff; border-color: #111; }
 
         @media (max-width: 900px) {
-            :root { --header-h: 96px; }
-            .header-nav { padding: 6px 10px; }
-            .header-nav ul { gap: 12px; }
+            .header-nav { position: static; transform: none; margin: 8px auto; padding: 6px 10px; width: fit-content; }
+            header { display: flex; flex-direction: column; align-items: center; }
+            .header-banner img { width: 100%; }
+            .header-nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
             .header-nav a { font-size: 12px; }
             .hero h2 { font-size: 38px; }
             .hero { padding: 24px 6%; }
@@ -236,10 +239,10 @@
 <body>
 
     <!-- ===== CABEÇALHO ===== -->
-    <header>
-        <!-- Banner como fundo do cabeçalho, largura total -->
-        <div class="header-banner" onclick="showPage('inicio')" title="Início"></div>
-        <!-- Menu sobreposto à direita -->
+    <header id="siteHeader">
+        <div class="header-banner" onclick="showPage('inicio')" title="Início">
+            <img src="cabecalho.jpg" alt="Trindade & Lisboa Advogados">
+        </div>
         <nav class="header-nav">
             <ul>
                 <li><a href="#inicio" onclick="showPage('inicio')" data-nav="inicio" class="active">Início</a></li>
@@ -479,6 +482,15 @@
     </div>
 
     <script>
+        /* Ajusta padding-top das páginas e --header-h conforme a altura real do cabeçalho */
+        function ajustarHeader() {
+            const h = document.getElementById('siteHeader').offsetHeight;
+            document.documentElement.style.setProperty('--header-h', h + 'px');
+        }
+        window.addEventListener('load', ajustarHeader);
+        window.addEventListener('resize', ajustarHeader);
+        window.addEventListener('DOMContentLoaded', ajustarHeader);
+
         function showPage(pageId) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             const target = document.getElementById('page-' + pageId);
@@ -488,11 +500,13 @@
             });
             history.replaceState(null, '', '#' + pageId);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            ajustarHeader();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.replace('#', '') || 'inicio';
             if (document.getElementById('page-' + hash)) showPage(hash);
+            ajustarHeader();
         });
 
         function toggleGuide(el) {
