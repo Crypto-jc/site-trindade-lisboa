@@ -50,7 +50,6 @@
             overflow: hidden;
         }
 
-        /* Banner preenche toda a largura e 90px de altura, focado no logo central */
         .header-banner {
             position: absolute; inset: 0;
             background-image: url('cabecalho.jpg');
@@ -61,7 +60,6 @@
             cursor: pointer;
         }
 
-        /* Menu sobreposto à direita, compacto */
         .header-nav {
             position: relative; z-index: 2;
             display: flex; align-items: center;
@@ -80,7 +78,7 @@
         .page-view { display: none; min-height: 100vh; padding-top: var(--header-h); }
         .page-view.active { display: block; }
 
-        /* ===== HERO: CABE NA TELA SEM ROLAGEM ===== */
+        /* ===== HERO ===== */
         .hero {
             height: calc(100vh - var(--header-h));
             background-color: #111310;
@@ -221,22 +219,6 @@
             .store-badges a { height: 46px; }
         }
     </style>
-
-    <!-- LIMPEZA TOTAL DE CACHE/SERVICE WORKER ANTIGO -->
-    <script>
-        (async function limparTudo() {
-            try {
-                if ('serviceWorker' in navigator) {
-                    const regs = await navigator.serviceWorker.getRegistrations();
-                    for (const reg of regs) await reg.unregister();
-                }
-                if ('caches' in window) {
-                    const keys = await caches.keys();
-                    await Promise.all(keys.map(k => caches.delete(k)));
-                }
-            } catch (e) {}
-        })();
-    </script>
 </head>
 <body>
 
@@ -516,7 +498,7 @@
             else alert('Para instalar no iPhone: abra no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início".');
         }
 
-        /* Registra Service Worker novo (v7) após limpeza */
+        /* PWA: registro do Service Worker (sem limpeza agressiva) */
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', async () => {
                 try { await navigator.serviceWorker.register('sw.js'); } catch (e) {}
