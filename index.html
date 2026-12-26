@@ -30,7 +30,7 @@
             --text-muted: #5a5d56;
             --text-light: #e0ddd5;
             --border-color: #e2dcd0;
-            --header-h: 110px;
+            --header-h: 90px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,7 +39,7 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO: BANNER 110px SEM CORTES + MENU SOBREPOSTO ===== */
+        /* ===== CABEÇALHO: BANNER 90px LARGURA TOTAL + MENU SOBREPOSTO ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
             height: var(--header-h);
@@ -50,30 +50,30 @@
             overflow: hidden;
         }
 
-        /* Banner inteiro dentro de 110px de altura, centralizado, sem cortes */
+        /* Banner preenche toda a largura e 90px de altura, focado no logo central */
         .header-banner {
             position: absolute; inset: 0;
             background-image: url('cabecalho.jpg');
-            background-size: contain;
-            background-position: center center;
+            background-size: cover;
+            background-position: center 45%;
             background-repeat: no-repeat;
             background-color: #111310;
             cursor: pointer;
         }
 
-        /* Menu sobreposto à direita, sobre faixa escura translúcida */
+        /* Menu sobreposto à direita, compacto */
         .header-nav {
             position: relative; z-index: 2;
             display: flex; align-items: center;
             background: rgba(17, 19, 16, 0.82);
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 4px;
             border: 1px solid rgba(197, 160, 89, 0.30);
         }
-        .header-nav ul { display: flex; list-style: none; gap: 18px; align-items: center; }
-        .header-nav a { color: var(--text-light); font-size: 13px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
+        .header-nav ul { display: flex; list-style: none; gap: 16px; align-items: center; }
+        .header-nav a { color: var(--text-light); font-size: 12.5px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
         .header-nav a:hover, .header-nav a.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
-        .btn-outline { border: 1px solid var(--gold); padding: 7px 14px; color: var(--gold-light) !important; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-outline { border: 1px solid var(--gold); padding: 6px 12px; color: var(--gold-light) !important; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
         .btn-outline:hover { background: var(--gold); color: #111 !important; }
 
         /* ===== PÁGINAS ===== */
@@ -206,10 +206,10 @@
         .modal-links a:first-child { background: #111; color: #fff; border-color: #111; }
 
         @media (max-width: 900px) {
-            :root { --header-h: 80px; }
-            .header-nav { padding: 5px 10px; }
-            .header-nav ul { gap: 12px; }
-            .header-nav a { font-size: 12px; }
+            :root { --header-h: 72px; }
+            .header-nav { padding: 4px 8px; }
+            .header-nav ul { gap: 10px; }
+            .header-nav a { font-size: 11.5px; }
             .hero h2 { font-size: 38px; }
             .hero { padding: 24px 6%; }
             .office-grid, .cards-grid-3, .steps-grid, .guides-grid, .contact-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; }
@@ -224,7 +224,7 @@
 
     <!-- LIMPEZA TOTAL DE CACHE/SERVICE WORKER ANTIGO -->
     <script>
-        (async function limparCacheAntigo() {
+        (async function limparTudo() {
             try {
                 if ('serviceWorker' in navigator) {
                     const regs = await navigator.serviceWorker.getRegistrations();
@@ -516,7 +516,7 @@
             else alert('Para instalar no iPhone: abra no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início".');
         }
 
-        /* Registra Service Worker novo (v6) após limpeza */
+        /* Registra Service Worker novo (v7) após limpeza */
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', async () => {
                 try { await navigator.serviceWorker.register('sw.js'); } catch (e) {}
