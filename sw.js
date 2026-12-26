@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tl-advocacia-v6';
+const CACHE_NAME = 'tl-advocacia-v7';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -16,7 +16,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Network-first: sempre busca a versão nova; cache só se offline
   event.respondWith(
     fetch(req)
       .then((res) => {
