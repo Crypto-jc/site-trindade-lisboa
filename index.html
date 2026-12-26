@@ -30,7 +30,7 @@
             --text-muted: #5a5d56;
             --text-light: #e0ddd5;
             --border-color: #e2dcd0;
-            --header-h: 110px;
+            --header-h: 200px; /* ajustado dinamicamente via JS conforme a imagem */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,40 +39,43 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO: BANNER PONTA A PONTA + MENU SOBREPOSTO À DIREITA ===== */
+        /* ===== CABEÇALHO: IMAGEM INTEIRA NA LARGURA TOTAL + MENU SOBREPOSTO ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-            height: var(--header-h);
-            background-color: #111310;
-            background-image: url('cabecalho.jpg');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
+            background: #111310;
             border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-            display: flex; justify-content: flex-end; align-items: center;
-            padding: 0 20px;
             overflow: hidden;
         }
 
-        /* Faixa escura translúcida apenas na direita para leitura do menu */
+        /* Imagem do banner em largura total, altura proporcional (sem cortes) */
+        .header-banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            line-height: 0;
+        }
+        .header-banner-link {
+            display: block;
+            line-height: 0;
+            cursor: pointer;
+        }
+
+        /* Faixa escura translúcida à direita para leitura do menu */
         header::after {
             content: "";
             position: absolute; top: 0; right: 0; bottom: 0;
-            width: 58%;
-            background: linear-gradient(90deg, rgba(17,19,16,0) 0%, rgba(17,19,16,0.78) 40%, rgba(17,19,16,0.92) 100%);
+            width: 52%;
+            background: linear-gradient(90deg, rgba(17,19,16,0) 0%, rgba(17,19,16,0.72) 45%, rgba(17,19,16,0.90) 100%);
             pointer-events: none;
             z-index: 1;
         }
 
-        /* Link invisível da marca (clicar no banner volta ao início) */
-        .header-banner-link {
-            position: absolute; inset: 0; z-index: 1;
-            cursor: pointer;
-        }
-
-        /* Menu sobreposto à direita */
+        /* Menu sobreposto à direita, centralizado verticalmente no banner */
         .header-nav {
-            position: relative; z-index: 2;
+            position: absolute;
+            top: 50%; right: 20px;
+            transform: translateY(-50%);
+            z-index: 2;
             display: flex; align-items: center;
             background: rgba(17, 19, 16, 0.78);
             padding: 6px 12px;
@@ -89,7 +92,7 @@
         .page-view { display: none; min-height: 100vh; padding-top: var(--header-h); }
         .page-view.active { display: block; }
 
-        /* ===== HERO COM BALANÇA LIMPA (sem texto embutido) + fallback ===== */
+        /* ===== HERO COM A BALANÇA LIMPA ===== */
         .hero {
             height: calc(100vh - var(--header-h));
             background-color: #111310;
@@ -215,8 +218,7 @@
         .modal-links a:first-child { background: #111; color: #fff; border-color: #111; }
 
         @media (max-width: 900px) {
-            :root { --header-h: 90px; }
-            .header-nav { padding: 4px 8px; }
+            .header-nav { right: 8px; padding: 4px 8px; }
             .header-nav ul { gap: 10px; }
             .header-nav a { font-size: 11.5px; }
             .hero h2 { font-size: 38px; }
@@ -235,7 +237,9 @@
 
     <!-- ===== CABEÇALHO ===== -->
     <header id="siteHeader">
-        <a href="#inicio" onclick="showPage('inicio')" class="header-banner-link" aria-label="Início"></a>
+        <a href="#inicio" onclick="showPage('inicio')" class="header-banner-link" aria-label="Início">
+            <img id="bannerImg" src="cabecalho.jpg" alt="Trindade & Lisboa Advogados" class="header-banner-img">
+        </a>
         <nav class="header-nav">
             <ul>
                 <li><a href="#inicio" onclick="showPage('inicio')" data-nav="inicio" class="active">Início</a></li>
@@ -475,6 +479,26 @@
     </div>
 
     <script>
+        /* Ajusta a altura do header (--header-h) conforme a altura real da imagem do banner */
+        function ajustarHeader() {
+            const img = document.getElementById('bannerImg');
+            const header = document.getElementById('siteHeader');
+            if (!img || !header) return;
+            const h = header.offsetHeight;
+            document.documentElement.style.setProperty('--header-h', h + 'px');
+        }
+
+        window.addEventListener('load', ajustarHeader);
+        window.addEventListener('resize', ajustarHeader);
+        window.addEventListener('DOMContentLoaded', ajustarHeader);
+
+        /* Garante o ajuste após o carregamento da imagem */
+        const bannerImg = document.getElementById('bannerImg');
+        if (bannerImg) {
+            if (bannerImg.complete) ajustarHeader();
+            else bannerImg.addEventListener('load', ajustarHeader);
+        }
+
         function showPage(pageId) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             const target = document.getElementById('page-' + pageId);
