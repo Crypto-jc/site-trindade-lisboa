@@ -40,57 +40,66 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO: BANNER OCUPANDO TODA A LARGURA ===== */
+        /* ===== CABEÇALHO: IMAGEM INTEIRA SEM CORTES ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
             height: 140px;
-            display: flex; justify-content: flex-end; align-items: center;
-            padding: 0 28px;
+            display: flex; justify-content: center; align-items: center;
+            padding: 0;
             border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-            background-color: #111310;
-            /* Banner de ponta a ponta */
-            background-image:
-                linear-gradient(90deg, rgba(17,19,16,0.0) 0%, rgba(17,19,16,0.15) 45%, rgba(17,19,16,0.85) 72%, rgba(17,19,16,0.95) 100%),
-                url('cabecalho.jpg');
-            background-size: cover, cover;
-            background-position: center center, center center;
-            background-repeat: no-repeat, no-repeat;
+            background: #111310;
+            overflow: hidden;
         }
 
-        .header-brand-link {
-            position: absolute; inset: 0;
+        /* Imagem do banner inteira, centralizada, sem cortes */
+        .header-brand-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
             display: block;
         }
 
-        nav {
-            position: relative; z-index: 2;
-            display: flex; align-items: center;
-            background: rgba(17, 19, 16, 0.72);
-            padding: 12px 22px;
-            border-radius: 4px;
-            flex: 0 0 auto;
-            border: 1px solid rgba(197, 160, 89, 0.15);
+        /* Link invisível sobre toda a imagem para voltar ao início */
+        .header-brand-link {
+            position: absolute; inset: 0;
+            z-index: 1;
         }
-        nav ul { display: flex; list-style: none; gap: 22px; align-items: center; }
-        nav a { color: var(--text-light); font-size: 14px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
+
+        nav {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            display: flex; align-items: center;
+            background: rgba(17, 19, 16, 0.85);
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        nav ul { display: flex; list-style: none; gap: 20px; align-items: center; }
+        nav a { color: var(--text-light); font-size: 13px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
         nav a:hover, nav a.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
-        .btn-outline { border: 1px solid var(--gold); padding: 9px 20px; color: var(--gold-light) !important; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-outline { border: 1px solid var(--gold); padding: 8px 18px; color: var(--gold-light) !important; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
         .btn-outline:hover { background: var(--gold); color: #111 !important; }
 
         /* ===== PÁGINAS ===== */
         .page-view { display: none; padding-top: 140px; min-height: 100vh; }
         .page-view.active { display: block; }
 
-        /* ===== HERO COM BALANÇA MAIS VISÍVEL ===== */
+        /* ===== HERO (BALANÇA MAIS VISÍVEL) ===== */
         .hero {
             min-height: calc(100vh - 140px);
             background-color: #111310;
             background-image:
                 linear-gradient(90deg,
-                    rgba(17,19,16,0.92) 0%,
-                    rgba(17,19,16,0.80) 35%,
-                    rgba(17,19,16,0.45) 60%,
-                    rgba(17,19,16,0.15) 100%),
+                    rgba(17,19,16,0.90) 0%,
+                    rgba(17,19,16,0.75) 35%,
+                    rgba(17,19,16,0.35) 60%,
+                    rgba(17,19,16,0.05) 100%),
                 url('balanca.jpg'),
                 url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop');
             background-size: cover, cover, cover;
@@ -217,11 +226,11 @@
 
         /* RESPONSIVO */
         @media (max-width: 900px) {
-            header { height: 96px; padding: 0 14px; }
-            nav { padding: 10px 14px; }
+            header { height: 100px; }
+            nav { right: 10px; padding: 8px 12px; }
             nav ul { display: none; }
-            .page-view { padding-top: 96px; }
-            .hero { min-height: calc(100vh - 96px); background-position: center, center right, center right; }
+            .page-view { padding-top: 100px; }
+            .hero { min-height: calc(100vh - 100px); background-position: center, center right, center right; }
             .office-grid, .cards-grid-3, .steps-grid, .guides-grid, .contact-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; }
             .hero h2 { font-size: 44px; }
             .footer-cta { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -237,6 +246,8 @@
 
     <!-- ===== CABEÇALHO ===== -->
     <header>
+        <!-- Banner como imagem inteira, sem cortes -->
+        <img src="cabecalho.jpg" alt="Trindade & Lisboa Advogados" class="header-brand-img">
         <a href="#inicio" onclick="showPage('inicio')" class="header-brand-link" aria-label="Início"></a>
         <nav>
             <ul>
