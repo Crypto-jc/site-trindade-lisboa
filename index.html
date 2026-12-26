@@ -39,43 +39,45 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO EM DUAS FAIXAS: BANNER + MENU ===== */
+        /* ===== CABEÇALHO: BANNER INTEIRO + MENU ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
             background: #111310;
             border-bottom: 1px solid rgba(197, 160, 89, 0.35);
         }
 
-        /* Faixa 1: banner ocupando 100% da largura, sem cortes no logo */
+        /* Faixa 1: banner ocupa 100% da largura, altura proporcional (sem cortes) */
         .header-banner {
             width: 100%;
-            height: 120px;
-            background-image: url('cabecalho.jpg');
-            background-size: cover;
-            background-position: center 30%;
-            background-repeat: no-repeat;
             background-color: #111310;
+            line-height: 0;
+            overflow: hidden;
+        }
+        .header-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
-        /* Faixa 2: menu abaixo do banner, nunca sobrepõe a imagem */
+        /* Faixa 2: menu abaixo do banner */
         .header-nav {
             display: flex; justify-content: center; align-items: center;
             padding: 10px 20px;
             background: #111310;
         }
-        .header-nav ul { display: flex; list-style: none; gap: 26px; align-items: center; }
+        .header-nav ul { display: flex; list-style: none; gap: 26px; align-items: center; flex-wrap: wrap; justify-content: center; }
         .header-nav a { color: var(--text-light); font-size: 13px; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
         .header-nav a:hover, .header-nav a.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
         .btn-outline { border: 1px solid var(--gold); padding: 8px 18px; color: var(--gold-light) !important; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
         .btn-outline:hover { background: var(--gold); color: #111 !important; }
 
-        /* ===== PÁGINAS ===== */
-        .page-view { display: none; padding-top: 185px; min-height: 100vh; } /* 120 banner + 65 menu */
+        /* ===== PÁGINAS (padding-top ajustado dinamicamente via JS) ===== */
+        .page-view { display: none; min-height: 100vh; }
         .page-view.active { display: block; }
 
         /* ===== HERO ===== */
         .hero {
-            min-height: calc(100vh - 185px);
+            min-height: calc(100vh - 200px);
             background-color: #111310;
             background-image:
                 linear-gradient(90deg,
@@ -198,10 +200,7 @@
         .modal-links a:first-child { background: #111; color: #fff; border-color: #111; }
 
         @media (max-width: 900px) {
-            .header-banner { height: 80px; background-position: center 30%; }
             .header-nav ul { gap: 14px; }
-            .page-view { padding-top: 135px; }
-            .hero { min-height: calc(100vh - 135px); }
             .office-grid, .cards-grid-3, .steps-grid, .guides-grid, .contact-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; }
             .hero h2 { font-size: 44px; }
             .footer-cta { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -212,14 +211,26 @@
             .store-badges a { height: 48px; }
         }
     </style>
+
+    <!-- Limpeza antecipada de Service Worker/cache antigo para evitar sobreposição -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(regs => {
+                regs.forEach(reg => reg.unregister());
+            }).catch(()=>{});
+        }
+        if ('caches' in window) {
+            caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(()=>{});
+        }
+    </script>
 </head>
 <body>
 
-    <!-- ===== CABEÇALHO EM DUAS FAIXAS ===== -->
-    <header>
-        <!-- Faixa 1: Banner de largura total -->
-        <div class="header-banner" onclick="showPage('inicio')" style="cursor:pointer;" title="Início"></div>
-        <!-- Faixa 2: Menu abaixo do banner -->
+    <!-- ===== CABEÇALHO: BANNER + MENU ===== -->
+    <header id="siteHeader">
+        <div class="header-banner" onclick="showPage('inicio')" style="cursor:pointer;" title="Início">
+            <img src="cabecalho.jpg" alt="Trindade & Lisboa Advogados">
+        </div>
         <div class="header-nav">
             <ul>
                 <li><a href="#inicio" onclick="showPage('inicio')" data-nav="inicio" class="active">Início</a></li>
@@ -459,11 +470,19 @@
     </div>
 
     <script>
+        /* Ajusta padding-top das páginas conforme a altura real do cabeçalho (banner + menu) */
+        function ajustarPaddingHeader() {
+            const h = document.getElementById('siteHeader').offsetHeight;
+            document.querySelectorAll('.page-view').forEach(p => p.style.paddingTop = h + 'px');
+        }
+        window.addEventListener('load', ajustarPaddingHeader);
+        window.addEventListener('resize', ajustarPaddingHeader);
+
         function showPage(pageId) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             const target = document.getElementById('page-' + pageId);
             if (target) target.classList.add('active');
-            document.querySelectorAll('nav a[data-nav], .header-nav a[data-nav]').forEach(a => {
+            document.querySelectorAll('.header-nav a[data-nav]').forEach(a => {
                 a.classList.toggle('active', a.getAttribute('data-nav') === pageId);
             });
             history.replaceState(null, '', '#' + pageId);
@@ -473,6 +492,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.replace('#', '') || 'inicio';
             if (document.getElementById('page-' + hash)) showPage(hash);
+            ajustarPaddingHeader();
         });
 
         function toggleGuide(el) {
@@ -493,18 +513,10 @@
             else alert('Para instalar no iPhone: abra no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início".');
         }
 
-        /* ===== PWA: limpa SW antigo e registra o novo (v5) ===== */
+        /* ===== PWA: registra o sw.js novo (v5) ===== */
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', async () => {
                 try {
-                    const regs = await navigator.serviceWorker.getRegistrations();
-                    for (const reg of regs) {
-                        await reg.unregister();
-                    }
-                    if ('caches' in window) {
-                        const keys = await caches.keys();
-                        await Promise.all(keys.map(k => caches.delete(k)));
-                    }
                     await navigator.serviceWorker.register('sw.js');
                 } catch (e) {}
             });
