@@ -30,7 +30,7 @@
             --text-muted: #5a5d56;
             --text-light: #e0ddd5;
             --border-color: #e2dcd0;
-            --header-h: 200px; /* altura do header; ajustada dinamicamente via JS */
+            --header-h: 110px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,37 +39,34 @@
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
-        /* ===== CABEÇALHO: BANNER INTEIRO NA LARGURA TOTAL + MENU SOBREPOSTO À DIREITA ===== */
+        /* ===== CABEÇALHO: BANNER 110px SEM CORTES + MENU SOBREPOSTO ===== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            height: var(--header-h);
             background: #111310;
             border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+            display: flex; justify-content: flex-end; align-items: center;
+            padding: 0 20px;
             overflow: hidden;
         }
 
-        /* Banner: img natural, 100% da largura, altura automática (sem cortes) */
+        /* Banner inteiro dentro de 110px de altura, centralizado, sem cortes */
         .header-banner {
-            display: block;
-            width: 100%;
-            line-height: 0;
+            position: absolute; inset: 0;
+            background-image: url('cabecalho.jpg');
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-color: #111310;
             cursor: pointer;
         }
-        .header-banner img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
 
-        /* Menu sobreposto à direita, sobre uma faixa escura translúcida */
+        /* Menu sobreposto à direita, sobre faixa escura translúcida */
         .header-nav {
-            position: absolute;
-            top: 50%;
-            right: 18px;
-            transform: translateY(-50%);
-            z-index: 2;
+            position: relative; z-index: 2;
             display: flex; align-items: center;
             background: rgba(17, 19, 16, 0.82);
-            padding: 8px 16px;
+            padding: 7px 14px;
             border-radius: 4px;
             border: 1px solid rgba(197, 160, 89, 0.30);
         }
@@ -209,10 +206,9 @@
         .modal-links a:first-child { background: #111; color: #fff; border-color: #111; }
 
         @media (max-width: 900px) {
-            .header-nav { position: static; transform: none; margin: 8px auto; padding: 6px 10px; width: fit-content; }
-            header { display: flex; flex-direction: column; align-items: center; }
-            .header-banner img { width: 100%; }
-            .header-nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
+            :root { --header-h: 80px; }
+            .header-nav { padding: 5px 10px; }
+            .header-nav ul { gap: 12px; }
             .header-nav a { font-size: 12px; }
             .hero h2 { font-size: 38px; }
             .hero { padding: 24px 6%; }
@@ -226,23 +222,27 @@
         }
     </style>
 
-    <!-- Limpeza antecipada de Service Worker/cache antigo -->
+    <!-- LIMPEZA TOTAL DE CACHE/SERVICE WORKER ANTIGO -->
     <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(()=>{});
-        }
-        if ('caches' in window) {
-            caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(()=>{});
-        }
+        (async function limparCacheAntigo() {
+            try {
+                if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    for (const reg of regs) await reg.unregister();
+                }
+                if ('caches' in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map(k => caches.delete(k)));
+                }
+            } catch (e) {}
+        })();
     </script>
 </head>
 <body>
 
     <!-- ===== CABEÇALHO ===== -->
     <header id="siteHeader">
-        <div class="header-banner" onclick="showPage('inicio')" title="Início">
-            <img src="cabecalho.jpg" alt="Trindade & Lisboa Advogados">
-        </div>
+        <div class="header-banner" onclick="showPage('inicio')" title="Início"></div>
         <nav class="header-nav">
             <ul>
                 <li><a href="#inicio" onclick="showPage('inicio')" data-nav="inicio" class="active">Início</a></li>
@@ -482,15 +482,6 @@
     </div>
 
     <script>
-        /* Ajusta padding-top das páginas e --header-h conforme a altura real do cabeçalho */
-        function ajustarHeader() {
-            const h = document.getElementById('siteHeader').offsetHeight;
-            document.documentElement.style.setProperty('--header-h', h + 'px');
-        }
-        window.addEventListener('load', ajustarHeader);
-        window.addEventListener('resize', ajustarHeader);
-        window.addEventListener('DOMContentLoaded', ajustarHeader);
-
         function showPage(pageId) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             const target = document.getElementById('page-' + pageId);
@@ -500,13 +491,11 @@
             });
             history.replaceState(null, '', '#' + pageId);
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            ajustarHeader();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.replace('#', '') || 'inicio';
             if (document.getElementById('page-' + hash)) showPage(hash);
-            ajustarHeader();
         });
 
         function toggleGuide(el) {
@@ -527,7 +516,7 @@
             else alert('Para instalar no iPhone: abra no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início".');
         }
 
-        /* PWA */
+        /* Registra Service Worker novo (v6) após limpeza */
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', async () => {
                 try { await navigator.serviceWorker.register('sw.js'); } catch (e) {}
